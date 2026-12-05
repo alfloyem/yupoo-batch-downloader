@@ -1,0 +1,215 @@
+/* 1. Unblur & hide fake lock overlays when active */
+html.yupoo-unblur-active img#album__lock,
+html.yupoo-unblur-active .album__imgwrap img,
+html.yupoo-unblur-active .album3__squareWrap img,
+html.yupoo-unblur-active .album__img,
+html.yupoo-unblur-active .album3__img {
+  filter: none !important;
+  -webkit-filter: none !important;
+  transform: none !important;
+}
+
+html.yupoo-unblur-active img.album__lock,
+html.yupoo-unblur-active img.album3__lock,
+html.yupoo-unblur-active img[src*="icon-lock"] {
+  display: none !important;
+  opacity: 0 !important;
+  pointer-events: none !important;
+}
+
+/* 2. Album card selection checkbox */
+.yupoo-dl-card {
+  position: relative !important;
+}
+
+.yupoo-dl-card-selected {
+  outline: 3px solid #49bc85 !important;
+  outline-offset: -3px !important;
+  border-radius: 4px;
+}
+
+.yupoo-dl-check-wrap {
+  position: absolute;
+  top: 6px;
+  left: 6px;
+  z-index: 50;
+  width: 24px;
+  height: 24px;
+  border-radius: 6px;
+  background: rgba(20, 24, 28, 0.72);
+  border: 1.5px solid rgba(255, 255, 255, 0.85);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: background 0.15s ease, transform 0.12s ease;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.28);
+  user-select: none;
+}
+
+.yupoo-dl-check-wrap:hover {
+  transform: scale(1.08);
+  background: rgba(20, 24, 28, 0.9);
+}
+
+.yupoo-dl-check-wrap.checked {
+  background: #49bc85;
+  border-color: #49bc85;
+}
+
+.yupoo-dl-check-wrap svg {
+  width: 15px;
+  height: 15px;
+  stroke: #ffffff;
+  stroke-width: 3;
+  fill: none;
+  opacity: 0;
+  transition: opacity 0.12s ease;
+}
+
+.yupoo-dl-check-wrap.checked svg {
+  opacity: 1;
+}
+
+/* 3. Floating toolbar */
+#yupoo-dl-toolbar {
+  position: fixed;
+  right: 18px;
+  bottom: 18px;
+  z-index: 999999;
+  width: 310px;
+  background: #161b22;
+  color: #f0f6fc;
+  border: 1px solid #30363d;
+  border-radius: 12px;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.4);
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  font-size: 13px;
+  overflow: hidden;
+}
+
+#yupoo-dl-toolbar.collapsed .yupoo-dl-body {
+  display: none;
+}
+
+.yupoo-dl-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 10px 12px;
+  background: #1f2630;
+  border-bottom: 1px solid #30363d;
+  cursor: pointer;
+}
+
+.yupoo-dl-title {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-weight: 600;
+  font-size: 13px;
+}
+
+.yupoo-dl-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: #49bc85;
+}
+
+.yupoo-dl-toggle-btn {
+  background: transparent;
+  border: none;
+  color: #8b949e;
+  cursor: pointer;
+  font-size: 12px;
+  padding: 2px 6px;
+}
+
+.yupoo-dl-body {
+  padding: 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.yupoo-dl-row {
+  display: flex;
+  gap: 6px;
+  align-items: center;
+}
+
+.yupoo-dl-btn {
+  flex: 1;
+  padding: 7px 10px;
+  border-radius: 7px;
+  border: 1px solid #30363d;
+  background: #21262d;
+  color: #f0f6fc;
+  font-size: 12px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: background 0.15s ease, border-color 0.15s ease;
+  text-align: center;
+}
+
+.yupoo-dl-btn:hover:not(:disabled) {
+  background: #30363d;
+}
+
+.yupoo-dl-btn:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+.yupoo-dl-btn-primary {
+  background: #3ca874;
+  border-color: #49bc85;
+  color: #ffffff;
+  font-weight: 600;
+}
+
+.yupoo-dl-btn-primary:hover:not(:disabled) {
+  background: #49bc85;
+}
+
+.yupoo-dl-btn-danger {
+  background: #da3633;
+  border-color: #f85149;
+  color: #ffffff;
+}
+
+.yupoo-dl-status {
+  font-size: 11.5px;
+  color: #8b949e;
+  line-height: 1.4;
+  word-break: break-word;
+}
+
+.yupoo-dl-progress-wrap {
+  width: 100%;
+  height: 6px;
+  background: #21262d;
+  border-radius: 99px;
+  overflow: hidden;
+  display: none;
+}
+
+.yupoo-dl-progress-wrap.active {
+  display: block;
+}
+
+.yupoo-dl-progress-bar {
+  height: 100%;
+  width: 0%;
+  background: #49bc85;
+  transition: width 0.2s ease;
+}
+
+.yupoo-dl-switch {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-size: 12px;
+  color: #c9d1d9;
+}

@@ -1,0 +1,42 @@
+{
+  "manifest_version": 3,
+  "name": "Yupoo Unblur & Batch Downloader",
+  "version": "1.0.0",
+  "description": "Removes fake lock/blur filters on Yupoo and batch-downloads original resolution images from selected albums (or exports curl scripts).",
+  "icons": {
+    "16": "icons/icon16.png",
+    "48": "icons/icon48.png",
+    "128": "icons/icon128.png"
+  },
+  "permissions": [
+    "downloads",
+    "declarativeNetRequest",
+    "storage",
+    "activeTab"
+  ],
+  "host_permissions": [
+    "*://*.yupoo.com/*",
+    "*://photo.yupoo.com/*",
+    "http://127.0.0.1:48921/*"
+  ],
+  "background": {
+    "service_worker": "background.js"
+  },
+  "content_scripts": [
+    {
+      "matches": ["*://*.yupoo.com/*"],
+      "css": ["content.css"],
+      "js": ["content.js"],
+      "run_at": "document_idle"
+    }
+  ],
+  "action": {
+    "default_popup": "popup.html",
+    "default_title": "Yupoo Unblur & Batch Downloader",
+    "default_icon": {
+      "16": "icons/icon16.png",
+      "48": "icons/icon48.png",
+      "128": "icons/icon128.png"
+    }
+  }
+}
