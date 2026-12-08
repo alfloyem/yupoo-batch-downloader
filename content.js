@@ -165,12 +165,7 @@
           card.classList.add("yupoo-dl-card-selected");
         }
         updateToolbarCounts();
-    chrome.runtime.sendMessage({ type: "GET_ENGINE_INFO" }, (info) => {
-      const badge = document.getElementById("yupoo-dl-engine-badge");
-      if (badge && info) {
-        badge.textContent = info.mode === "native" ? `• Native ${info.workers}x` : `• Browser ${info.workers}x`;
-      }
-    });
+        refreshEngineBadge();
       });
 
       const imgWrap = card.querySelector(".album__imgwrap") || card;
@@ -189,10 +184,17 @@
       if (wrap) wrap.classList.remove("checked");
     });
     updateToolbarCounts();
+    refreshEngineBadge();
+  }
+
+  function refreshEngineBadge() {
     chrome.runtime.sendMessage({ type: "GET_ENGINE_INFO" }, (info) => {
+      if (chrome.runtime.lastError || !info) return;
       const badge = document.getElementById("yupoo-dl-engine-badge");
-      if (badge && info) {
-        badge.textContent = info.mode === "native" ? `• Native ${info.workers}x` : `• Browser ${info.workers}x`;
+      if (!badge) return;
+      const nextText = info.mode === "native" ? `• Native ${info.workers}x` : `• Browser ${info.workers}x`;
+      if (badge.textContent !== nextText) {
+        badge.textContent = nextText;
       }
     });
   }
@@ -222,17 +224,20 @@
     if (isAlbumDetailPage()) {
       const count = extractImagesFromDoc(document, "").length;
       if (dlBtn) {
-        dlBtn.textContent = `Download (${count})`;
+        const nextText = `Download (${count})`;
+        if (dlBtn.textContent !== nextText) dlBtn.textContent = nextText;
         dlBtn.disabled = count === 0 || isScanning;
       }
     } else {
       const count = selectedAlbums.size;
       if (dlBtn) {
-        dlBtn.textContent = count > 0 ? `Download (${count})` : "Download";
+        const nextText = count > 0 ? `Download (${count})` : "Download";
+        if (dlBtn.textContent !== nextText) dlBtn.textContent = nextText;
         dlBtn.disabled = count === 0 || isScanning;
       }
       if (clearBtn) {
-        clearBtn.style.display = count > 0 ? "block" : "none";
+        const nextDisplay = count > 0 ? "block" : "none";
+        if (clearBtn.style.display !== nextDisplay) clearBtn.style.display = nextDisplay;
       }
     }
   }
@@ -251,12 +256,7 @@
 
     isScanning = true;
     updateToolbarCounts();
-    chrome.runtime.sendMessage({ type: "GET_ENGINE_INFO" }, (info) => {
-      const badge = document.getElementById("yupoo-dl-engine-badge");
-      if (badge && info) {
-        badge.textContent = info.mode === "native" ? `• Native ${info.workers}x` : `• Browser ${info.workers}x`;
-      }
-    });
+    refreshEngineBadge();
 
     const allItems = [];
     let skipped = 0;
@@ -279,12 +279,7 @@
 
     isScanning = false;
     updateToolbarCounts();
-    chrome.runtime.sendMessage({ type: "GET_ENGINE_INFO" }, (info) => {
-      const badge = document.getElementById("yupoo-dl-engine-badge");
-      if (badge && info) {
-        badge.textContent = info.mode === "native" ? `• Native ${info.workers}x` : `• Browser ${info.workers}x`;
-      }
-    });
+    refreshEngineBadge();
     return { items: allItems, skipped };
   }
 
@@ -380,12 +375,7 @@
     });
 
     updateToolbarCounts();
-    chrome.runtime.sendMessage({ type: "GET_ENGINE_INFO" }, (info) => {
-      const badge = document.getElementById("yupoo-dl-engine-badge");
-      if (badge && info) {
-        badge.textContent = info.mode === "native" ? `• Native ${info.workers}x` : `• Browser ${info.workers}x`;
-      }
-    });
+    refreshEngineBadge();
   }
 
   chrome.runtime.onMessage.addListener((message, _sender, sendResponse) => {
@@ -444,17 +434,20 @@
   createToolbar();
   injectCardCheckboxes();
 
-  const observer = new MutationObserver(() => {
-    injectCardCheckboxes();
-    if (isAlbumDetailPage()) {
-      updateToolbarCounts();
-    chrome.runtime.sendMessage({ type: "GET_ENGINE_INFO" }, (info) => {
-      const badge = document.getElementById("yupoo-dl-engine-badge");
-      if (badge && info) {
-        badge.textContent = info.mode === "native" ? `• Native ${info.workers}x` : `• Browser ${info.workers}x`;
+  let observerTimer = null;
+  const observer = new MutationObserver((mutations) => {
+    const toolbar = document.getElementById("yupoo-dl-toolbar");
+    const hasExternalMutation = mutations.some((m) => !toolbar || !toolbar.contains(m.target));
+    if (!hasExternalMutation) return;
+
+    if (observerTimer !== null) return;
+    observerTimer = setTimeout(() => {
+      observerTimer = null;
+      injectCardCheckboxes();
+      if (isAlbumDetailPage()) {
+        updateToolbarCounts();
       }
-    });
-    }
+    }, 150);
   });
   observer.observe(document.body, { childList: true, subtree: true });
 })();
